@@ -1,0 +1,65 @@
+@page "/journals"
+@rendermode InteractiveServer
+@using HealingHands.Models
+@using HealingHands.Services
+@using HealingHands.Shared
+@inject SurvivorJournalService JournalService
+
+<h3 style="text-decoration: underline;">Survival's Journal</h3>
+
+<EditForm Model="newJournal" OnValidSubmit="SaveJournal">
+    <div style="margin-bottom: 0.75rem; display: flex; flex-flow: column; justify-content: center;">
+        <label for="journal-entry-input" style="font-size: larger;">New Survivor Tale</label>
+        <InputTextArea id="journal-entry-input" @bind-value="newJournal.JournalEntry" rows="4" />
+    </div>
+    <button type="submit">Save Tale</button>
+</EditForm>
+
+<h4 style="margin-top: 2rem;">Saved Tales</h4>
+@if (journals.Count == 0)
+{
+    <p>No tales have been told</p>
+}
+else
+{
+    <ul>
+        @foreach (var journal in journals)
+        {
+            <li>
+                <span>@journal.JournalEntry</span>
+                <small> - @journal.EntryTime.ToLocalTime().ToString("g")</small>
+            </li>
+            
+        }
+    </ul>
+}
+
+
+
+
+
+
+
+
+@code {
+    private SurvivorsJournal newJournal = new();
+
+    private List<SurvivorsJournal> journals = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        journals = await JournalService.GetAllAsync();
+    }
+
+    private async Task SaveJournal()
+    {
+        if (string.IsNullOrWhiteSpace(newJournal.JournalEntry)) return;
+
+        newJournal.EntryTime = DateTime.UtcNow;
+        await JournalService.AddAsync(newJournal);
+
+        newJournal = new SurvivorsJournal();
+        journals = await JournalService.GetAllAsync();
+        
+    }
+}

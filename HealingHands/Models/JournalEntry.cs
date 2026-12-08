@@ -1,5 +1,6 @@
 namespace HealingHands.Models;
 
+
 public class SurvivorsStats
 {
     public int Id { get; set; }

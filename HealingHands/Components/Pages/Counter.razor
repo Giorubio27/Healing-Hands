@@ -1,19 +1,21 @@
 ﻿@page "/counter"
 @rendermode InteractiveServer
 
-<PageTitle>Counter</PageTitle>
+<PageTitle>Emergency Button</PageTitle>
 
-<h1>Counter</h1>
+<h1>Danger Zone</h1>
 
-<p role="status">Current count: @currentCount</p>
+<p role="status">Emergency Action: @emergencyAction</p>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+<button class="btn btn-primary" @onclick="GetHelpNow"> Emergency Button</button>
 
 @code {
-    private int currentCount = 0;
+    private string emergencyAction = "?";
 
-    private void IncrementCount()
+    private void GetHelpNow()
     {
-        currentCount++;
+
+
+        ;
     }
 }

@@ -1,0 +1,73 @@
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+    }
+}
+
+.dashboard-left, .dashboard-right {
+    display: flex;
+    flex-direction: row wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.tracker-card, 
+.journal-card,
+.auth-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid black;
+    background-color: #ffffff;
+    margin: 1rem;
+}
+.auth-card button {
+    margin: .5rem;
+    border-radius: .2rem;
+    padding: 2px;
+    background-image: linear-gradient(180deg, rgb(11, 93, 247) 0%, #3a0647 99%);
+    color: white;
+}
+
+.journal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.journal-card {
+    display: flex;
+    flex-flow: column;
+    width: 80%;
+    height: 100%;
+}
+
+.visual-card {
+    width: auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid #0b5ed7;
+    outline-offset: 2px;
+
+}
+

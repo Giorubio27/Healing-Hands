@@ -361,3 +361,111 @@ main[b-a42jd2tyba] {
         opacity: 0;
     }
 }
+/* /Components/Pages/Emergency.razor.rz.scp.css */
+.modal-backdrop[b-xbspqd6kuj] {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.719);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    
+    
+}
+
+.modal-card[b-xbspqd6kuj] {
+    background-color: white;
+    color: blue;
+    max-width: 32rem;
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 10px rgba(45, 25, 134, 0.979);
+}
+
+.modal-actions[b-xbspqd6kuj] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.50rem;
+}
+
+.modal-actions button:focus-visible[b-xbspqd6kuj] {
+    outline: 3px solid black;
+    outline-offset: 2px;
+}
+/* /Components/Pages/home.razor.rz.scp.css */
+.dashboard-header[b-rj43ge52qg] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25;
+}
+
+.dashboard-grid[b-rj43ge52qg] {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 900px) {
+    .dashboard-grid[b-rj43ge52qg] {
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+    }
+}
+
+.dashboard-left[b-rj43ge52qg], .dashboard-right[b-rj43ge52qg] {
+    display: flex;
+    flex-direction: row wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.tracker-card[b-rj43ge52qg], 
+.journal-card[b-rj43ge52qg],
+.auth-card[b-rj43ge52qg] {
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid black;
+    background-color: #ffffff;
+    margin: 1rem;
+}
+.auth-card button[b-rj43ge52qg] {
+    margin: .5rem;
+    border-radius: .2rem;
+    padding: 2px;
+    background-image: linear-gradient(180deg, rgb(11, 93, 247) 0%, #3a0647 99%);
+    color: white;
+}
+
+.journal-card-header[b-rj43ge52qg] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.journal-card[b-rj43ge52qg] {
+    display: flex;
+    flex-flow: column;
+    width: 80%;
+    height: 100%;
+}
+
+.visual-card[b-rj43ge52qg] {
+    width: auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button:focus-visible[b-rj43ge52qg],
+input:focus-visible[b-rj43ge52qg],
+textarea:focus-visible[b-rj43ge52qg],
+a:focus-visible[b-rj43ge52qg] {
+    outline: 3px solid #0b5ed7;
+    outline-offset: 2px;
+
+}
+

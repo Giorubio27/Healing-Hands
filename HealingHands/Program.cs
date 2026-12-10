@@ -12,6 +12,9 @@ builder.Services.AddRazorComponents()
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<SurvivorJournalService>();
+builder.Services.AddScoped<SurvivorService>();
+
+builder.Services.AddSingleton<CalmingDrillService>();
 
 var app = builder.Build();
 

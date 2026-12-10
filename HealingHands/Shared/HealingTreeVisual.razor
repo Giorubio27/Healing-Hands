@@ -1,0 +1,55 @@
+@using System.Reflection.Metadata
+@using HealingHands.Models
+
+<section class="visual-card" aria-label="Tree Growth Status">
+    <svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="@Tier.Title">
+        <ellipse cx="60" cy="106" rx="40" ry="8" fill="#4a3525" />
+
+        @if (Tier.Tier >= 2)
+        {
+            var topY = Tier.Tier == 2 ? 72 : Tier.Tier == 3 ? 50 : 34;
+            <line x1="60" y1="104" x2="60" y2="@topY" stroke="#7c4d2b" stroke-width="6" stroke-linecap="round" />
+        }
+
+        @if (Tier.Tier >= 3)
+        {
+            <line x1="60" y1="66" x2="38" y2="50" stroke="#7c4d2b" stroke-width="4" stroke-linecap="round" />
+            <line x1="60" y1="60" x2="82" y2="44" stroke="#7c4d2b" stroke-width="4" stroke-linecap="round" />
+        }
+
+        @if (Tier.Tier == 1)
+        {
+            <circle cx="60" cy="96" r="8" fill="#74c69d" />
+        }
+        else if (Tier.Tier == 2)
+        {
+            <circle cx="52" cy="70" r="10" fill="#52b788" />
+            <circle cx="68" cy="70" r="10" fill="#40916c" />
+        }
+        else if (Tier.Tier == 3)
+        {
+            <circle cx="38" cy="48" r="12" fill="#52b788" />
+            <circle cx="82" cy="42" r="12" fill="#40916c" />
+            <circle cx="60" cy="42" r="15" fill="#2d6a4f" />
+        }
+        else
+        {
+            <circle cx="35" cy="46" r="15" fill="#40916c" />
+            <circle cx="85" cy="42" r="15" fill="#2d6a4f" />
+            <circle cx="60" cy="28" r="20" fill="#1b4332" />
+            <circle cx="48" cy="34" r="5" fill="#ffb703" />
+            <circle cx="72" cy="30" r="5" fill="#fb8500" />
+        }
+    </svg>
+
+    <div class="visual-meta">
+        <h2>Tier @Tier.Tier: @Tier.Title</h2>
+        <p>Health Points: <strong>@Points</strong> | Streak: <strong>@Streak</strong></p>
+    </div>
+</section>
+
+@code {
+    [Parameter] public int Points { get; set; }
+    [Parameter] public int Streak { get; set; }
+    [Parameter] public HealthTreeTier Tier { get; set; } = new(1, "Alma's seed", 0, 15);
+}

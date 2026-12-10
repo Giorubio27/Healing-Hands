@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HealingHands")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d6131e4c777625737d49a65b27cdf961d02b6c05")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ebd6e6945ba15dc1e295c972586b7af922f7367a")]
 [assembly: System.Reflection.AssemblyProductAttribute("HealingHands")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HealingHands")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

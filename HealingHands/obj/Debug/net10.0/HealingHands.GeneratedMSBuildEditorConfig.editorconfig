@@ -35,16 +35,8 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Counter.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Home.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Journal.razor]
@@ -71,6 +63,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEVtZXJnZW5jeVNlcnZpY2VzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Shared/HealingTreeVisual.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEhlYWxpbmdUcmVlVmlzdWFsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Shared/JournalEntries.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEpvdXJuYWxFbnRyaWVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -86,3 +82,11 @@ build_metadata.AdditionalFiles.CssScope = b-7bog9kz9b9
 [C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-dgkgnesk7f
+
+[C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Emergency.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbWVyZ2VuY3kucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-xbspqd6kuj
+
+[C:/Users/Gabriela Martins/OneDrive/Documentos/Homework/HealingHandsApp/Healing-Hands/HealingHands/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-rj43ge52qg

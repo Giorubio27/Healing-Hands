@@ -1,7 +1,138 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@using HealingHands.Services
+@using HealingHands.Shared
+@inject SurvivorService UserService
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+@if (!string.IsNullOrWhiteSpace(statusMessage))
+{
+    <div class="status-banner" role="status" aria-live="polite">@statusMessage</div>
+}
 
-Welcome to your new app.
+@if (UserService.ActiveUser is null)
+{
+    <section class="auth-card" aria-label="Account sign in">
+        <h1>Welcome to healing Hands</h1>
+        <p> Sign In or create an account to access your personal journals and growing tree.</p>
+
+        <div class="auth-fields">
+            <label for="username-input">Username</label>
+            <input id="username-input" @bind="usernameInput" placeholder="Enter your username" required>
+
+            <label for="password-input"></label>
+            <input id="password-input" @bind="passwordInput" placeholder="Enter Password">
+        </div>
+
+        <div class="auth-actions">
+            <button type="button" @onclick="HandleLogin">Log In</button>
+            <button type="button" @onclick="HandleRegister">Create Account</button>
+            <button type="button" @onclick="HandleLogout">Log out</button>
+        </div>
+    </section>
+}
+else
+{
+    var progress = UserService.GetActiveProgress();
+    var tier = UserService.GetHealthTreeTier(progress.HealingPoints);
+
+    <header class="dashboard-header">
+        <div>
+            <h1></h1>
+            <small>account Id; <code>@UserService.ActiveUser.UserId</code></small>
+        </div>
+        <button type="button" @onclick="HandleLogout"> Log out</button>
+    </header>
+
+    @* side by side desktop view of the tree + the tracker and personal logs *@
+
+    <div class="dashboard-left">
+        <div class="visual-card">
+            <HealingTreeVisual Points="@progress.HealingPoints" Streak="@progress.TrackerCheckIns" Tier="@tier" />
+
+            <section>
+                <h3>Daily Check-In Tracker</h3>
+                <p>Current Streak: <strong>@progress.TrackerCheckIns</strong></p>
+                <button type="button" @onclick="HandleTracker">Complete Check-In (+5 pts)</button>
+            </section>
+        </div>
+
+        <div class="dashboard-right">
+            <section class="journal-card" aria-label="Personal Journals">
+                <div class="journal-card-header">
+                    <h3>Your Journal Logs</h3>
+                    <a href="/journals">Open Full Journal Page</a>
+                </div>
+
+                <label for="quick-log">Quick Entry (+10 pts)</label>
+                <textarea id="quick-log" rows="3" @bind="journalNotes" placeholder="Write today's journal"></textarea>
+                <button type="button" @onclick="HandleSaveJournal">Save Journal</button>
+
+                <ul class="log-list">
+                    @foreach (var entry in UserService.GetActiveUserEntries())
+                    {
+                        <li>
+                            <p>@entry.JournalEntry</p>
+                            <small>@entry.EntryTime.ToLocalTime().ToString("g")</small>
+                        </li>
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+
+}
+
+@code {
+    private string usernameInput = string.Empty;
+    private string passwordInput = string.Empty;
+    private string journalNotes = string.Empty;
+    private string? statusMessage;
+
+    private void HandleLogin()
+    {
+        if (UserService.Login(usernameInput, passwordInput))
+        {
+            statusMessage = null;
+        }
+        else
+        {
+            statusMessage = "Invalid username or password.";
+        }
+        passwordInput = string.Empty;
+    }
+
+    private void HandleRegister()
+    {
+        var result = UserService.Register(usernameInput, passwordInput);
+        statusMessage = result.Ok ? null : result.Message;
+        passwordInput = string.Empty;
+    }
+
+    private void HandleLogout()
+    {
+        UserService.Logout();
+        statusMessage = "Signed Out";
+    }
+
+    private void HandleTracker()
+    {
+        UserService.CompleteTracherStep(5);
+        statusMessage = "Check-in recorded (+5 Health Points).";
+    }
+
+    private void HandleSaveJournal()
+    {
+        if (string.IsNullOrWhiteSpace(journalNotes))
+        {
+            statusMessage = "Please enter journal entry before saving";
+            return;
+        }
+
+        UserService.AddJournalAndAdvance(journalNotes, 10);
+        journalNotes = string.Empty;
+        statusMessage = "Entry saved and progress updated";
+    }
+}
+

@@ -1,0 +1,85 @@
+﻿@page "/emergency"
+@using HealingHands.Models
+@using HealingHands.Services;
+@inject CalmingDrillService DrillService
+@rendermode InteractiveServer
+
+<PageTitle>Emergency Button</PageTitle>
+
+<h1>Danger Zone</h1>
+
+<p role="status">Emergency Action: @emergencyAction</p>
+
+<button class="btn btn-primary" @onclick="GetHelpNow"> Emergency Button</button>
+
+@if (isModalOpen && quickDrill is not null)
+{
+    <div class="modal-backdrop" role="dialog" aria-modal="true" aria-laballedby="modal-title">
+        <div class="modal-card">
+            <h4>@quickDrill.Title</h4>
+            <p>@quickDrill.summary</p>
+
+            <ol>
+                @foreach (var step in quickDrill.Steps)
+                {
+                    <li>@step</li>
+                }
+
+            </ol>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" @onclick="PickNextDrill">Next Drill</button>
+                <button type="button" class="btn btn-primary" @onclick="CloseModal">Close</button>
+            </div>
+        </div>
+    </div>
+    
+}
+@code {
+    private string emergencyAction = "Standby";
+    private bool isModalOpen;
+    private int currentIndex;
+    private CalmingDrill? quickDrill;
+    private IReadOnlyList<CalmingDrill> drills = [];
+    private readonly Random rng = new();
+
+    protected override void OnInitialized()
+    {
+        drills = DrillService.GetSeededDrills();
+    }
+    
+
+
+    private void GetHelpNow()
+    {
+        if (drills.Count == 0) return;
+
+        currentIndex = rng.Next(drills.Count);
+        quickDrill = drills[currentIndex];
+        emergencyAction = $"Ready - {quickDrill.Title}";
+        isModalOpen = true;
+
+
+        ;
+    }
+
+    private void PickNextDrill()
+    {
+        if (drills.Count == 0) return;
+
+        currentIndex = (currentIndex + 1) % drills.Count;
+        quickDrill = drills[currentIndex];
+        emergencyAction = $"Ready - {quickDrill.Title}";
+
+    }
+
+    private void CloseModal()
+    {
+        isModalOpen = false;
+        emergencyAction = "Standby";
+
+    }
+
+
+    
+}

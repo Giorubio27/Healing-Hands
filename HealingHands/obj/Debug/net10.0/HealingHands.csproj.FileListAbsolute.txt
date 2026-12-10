@@ -305,8 +305,6 @@ C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-H
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\5uvtqlntse-{0}-abdmv1u4y3-abdmv1u4y3.gz
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\owy6jwj0pd-{0}-xmryko9e6j-xmryko9e6j.gz
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\vtmm466wj9-{0}-7d17r9czpp-7d17r9czpp.gz
-C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\rg3eb14vg0-{0}-6c9xm6k1ls-6c9xm6k1ls.gz
-C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\k6ts5256ji-{0}-6c9xm6k1ls-6c9xm6k1ls.gz
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\staticwebassets.development.json
@@ -318,3 +316,5 @@ C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-H
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\HealingHands.pdb
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\HealingHands.genruntimeconfig.cache
 C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\ref\HealingHands.dll
+C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\rg3eb14vg0-{0}-x7982tmn8y-x7982tmn8y.gz
+C:\Users\Gabriela Martins\OneDrive\Documentos\Homework\HealingHandsApp\Healing-Hands\HealingHands\obj\Debug\net10.0\compressed\k6ts5256ji-{0}-x7982tmn8y-x7982tmn8y.gz

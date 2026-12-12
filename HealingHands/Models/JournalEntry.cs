@@ -11,6 +11,7 @@ public class SurvivorsStats
 public class SurvivorsJournal
 {
     public int Id { get; set; }
+    public string UserId { get; set; } = string.Empty;
     public string JournalEntry { get; set; } = string.Empty;
     public DateTime EntryTime { get; set; } = DateTime.UtcNow;
 }

@@ -2,64 +2,186 @@
 @rendermode InteractiveServer
 @using HealingHands.Models
 @using HealingHands.Services
-@using HealingHands.Shared
 @inject SurvivorJournalService JournalService
+@inject SurvivorService UserService
 
-<h3 style="text-decoration: underline;">Survival's Journal</h3>
+<h3>Survivor's Journal</h3>
 
-<EditForm Model="newJournal" OnValidSubmit="SaveJournal">
-    <div style="margin-bottom: 0.75rem; display: flex; flex-flow: column; justify-content: center;">
-        <label for="journal-entry-input" style="font-size: larger;">New Survivor Tale</label>
-        <InputTextArea id="journal-entry-input" @bind-value="newJournal.JournalEntry" rows="4" />
-    </div>
-    <button type="submit">Save Tale</button>
-</EditForm>
-
-<h4 style="margin-top: 2rem;">Saved Tales</h4>
-@if (journals.Count == 0)
+@if (UserService.ActiveUser is null)
 {
-    <p>No tales have been told</p>
+    <p> Please sign in on the Home Page to access your journal and save.</p>
+    <a href="/">Go to Home</a>
 }
 else
 {
-    <ul>
-        @foreach (var journal in journals)
-        {
-            <li>
-                <span>@journal.JournalEntry</span>
-                <small> - @journal.EntryTime.ToLocalTime().ToString("g")</small>
-            </li>
-            
-        }
-    </ul>
-}
+    <div class="journal-display">
+        <textarea @bind="draftJournal" rows="4" placeholder="Write your journal entry"></textarea>
+        <button type="button" class="hh-btn" @onclick="SaveJournalAsync">Save Journal</button>
+    </div>
 
-
-
-
-
-
-
-
-@code {
-    private SurvivorsJournal newJournal = new();
-
-    private List<SurvivorsJournal> journals = new();
-
-    protected override async Task OnInitializedAsync()
+    @if (!string.IsNullOrWhiteSpace(statusMessage))
     {
-        journals = await JournalService.GetAllAsync();
+        <p role="status">@statusMessage</p>
     }
 
-    private async Task SaveJournal()
+    <h4>Saved Entries</h4>
+    @if (journals.Count == 0)
     {
-        if (string.IsNullOrWhiteSpace(newJournal.JournalEntry)) return;
-
-        newJournal.EntryTime = DateTime.UtcNow;
-        await JournalService.AddAsync(newJournal);
-
-        newJournal = new SurvivorsJournal();
-        journals = await JournalService.GetAllAsync();
+        <p>No journal entries yet.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var journal in journals)
+            {
+                <li>
+                    @if (editingId == journal.Id)
+                    {
+                        <div class="entry-display">
+                            <textarea id="journal-entry" @bind="editJournal" rows="4" name="journal-entry">Edit Journal</textarea>
+                            <button type="button" class="hh-btn" @onclick="() => SaveUpdateAsync(journal.Id)">Save Update</button>
+                            <button type="button" class="hh-btn" @onclick="CancelEdit">Cancel</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>@journal.JournalEntry</p>
+                        <small>@journal.EntryTime.ToLocalTime().ToString("g")</small>
+                        <div>
+                            <button type="button" class="hh-btn" @onclick="() => BeginEdit(journal)">Edit Journal</button>
+                            <button type="button" class="hh-btn" @onclick="() => DeleteJournalAsync(journal.Id)">Delete</button>
+                            
+                        </div>
+                    }
+                </li>
+            }
+        </ul>
         
+    }
+}
+
+<style>
+    .hh-btn {
+        background-image: linear-gradient(180deg, rgb(11, 93, 247) 0%, #3a0647 99%);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        padding: 0.4rem 0.85rem;
+        cursor: pointer;
+    }
+
+    .hh-btn:hover {
+        background-color: #536280;
+    }
+
+    .journal-display {
+        display: flex;
+        flex-flow: column;
+        margin-top: 1rem;
+    }
+
+    li::marker {
+        display: none;
+    }
+
+    .entry-display {
+        display: flex;
+        flex-flow: column nowrap;
+    }
+    .entry-display button {
+        margin: .5rem;
+    }
+
+    
+    
+</style>
+
+@code {
+    private List<SurvivorsJournal> journals = [];
+    private string draftJournal = string.Empty;
+    private string? statusMessage;
+
+    private int? editingId;
+    private string editJournal = string.Empty;
+
+    private void BeginEdit(SurvivorsJournal journal)
+    {
+        editingId = journal.Id;
+        editJournal = string.Empty;
+    }
+
+    private void CancelEdit()
+    {
+        editingId = null;
+        editJournal = string.Empty;
+    }
+
+    private async Task SaveUpdateAsync(int journalId)
+    {
+        if (UserService.ActiveUser is null || string.IsNullOrWhiteSpace(editJournal))
+            return;
+
+        var updatedJournal = new SurvivorsJournal
+        {
+            Id = journalId,
+            JournalEntry = editJournal.Trim(),
+            EntryTime = DateTime.UtcNow
+        };
+
+        var ok = await JournalService.UpdateAsync(UserService.ActiveUser.UserId, updatedJournal);
+        editingId = null;
+        editJournal = string.Empty;
+        statusMessage = ok ? "Entry updated" : "Could not  update as requested";
+        await RefreshEntriesAsync();
+
+
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await RefreshEntriesAsync();
+    }
+
+    private async Task RefreshEntriesAsync()
+    {
+        if (UserService.ActiveUser is null)
+        {
+            journals = [];
+            return;
+        }
+
+        journals = await JournalService.GetAllAsync(UserService.ActiveUser.UserId);
+    }
+
+    private async Task SaveJournalAsync()
+    {
+        if (UserService.ActiveUser is null || string.IsNullOrWhiteSpace(draftJournal))
+        {
+            statusMessage = "Please enter a journal entry before saving.";
+            return;
+        }
+        else
+        {
+
+            var newJournal = new SurvivorsJournal
+            {
+                JournalEntry = draftJournal.Trim(),
+                EntryTime = DateTime.UtcNow
+            };
+            await JournalService.AddAsync(UserService.ActiveUser.UserId, newJournal);
+            draftJournal = string.Empty;
+            statusMessage = "Entry saved.";
+            await RefreshEntriesAsync();
+        }
+    }
+
+    private async Task DeleteJournalAsync(int journalId)
+    {
+        if (UserService.ActiveUser is null)
+            return;
+
+        var removed = await JournalService.DeleteAsync(UserService.ActiveUser.UserId, journalId);
+        statusMessage = removed ? "Entry deleted." : "Entry could not be found.";
+        await RefreshEntriesAsync();
     }
 }

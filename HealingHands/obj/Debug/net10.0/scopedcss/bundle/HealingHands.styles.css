@@ -374,6 +374,10 @@ main[b-a42jd2tyba] {
     
 }
 
+button[b-xbspqd6kuj] {
+    background-image: linear-gradient(180deg, rgb(11, 93, 247) 0%, #3a0647 99%);
+}
+
 .modal-card[b-xbspqd6kuj] {
     background-color: white;
     color: blue;
@@ -444,6 +448,20 @@ main[b-a42jd2tyba] {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
+    
+}
+
+.journal-card textarea[b-rj43ge52qg] {
+    height: 100%;
+}
+
+.journal-card button[b-rj43ge52qg],  button[b-rj43ge52qg] {
+    margin-top: 1rem;
+    border:  1px solid black;
+    border-radius: 7px;
+    background-image: linear-gradient(180deg, rgb(11, 93, 247) 0%, #3a0647 99%);
+    color: white;
 }
 .journal-card[b-rj43ge52qg] {
     display: flex;

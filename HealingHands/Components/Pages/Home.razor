@@ -54,7 +54,7 @@ else
             <section>
                 <h3>Daily Check-In Tracker</h3>
                 <p>Current Streak: <strong>@progress.TrackerCheckIns</strong></p>
-                <button type="button" @onclick="HandleTracker">Complete Check-In (+5 pts)</button>
+                <button class="tracker" type="button" @onclick="HandleTracker">Complete Check-In (+5 pts)</button>
             </section>
         </div>
 
@@ -118,7 +118,7 @@ else
 
     private void HandleTracker()
     {
-        UserService.CompleteTracherStep(5);
+        UserService.CompleteTrackerStep(5);
         statusMessage = "Check-in recorded (+5 Health Points).";
     }
 

@@ -101,7 +101,7 @@ public class SurvivorService
 
     }
 
-    public void CompleteTracherStep(int points = 5)
+    public void CompleteTrackerStep(int points = 5)
     {
         if (ActiveUser is null) return;
 

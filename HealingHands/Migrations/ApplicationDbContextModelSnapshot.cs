@@ -15,7 +15,7 @@ namespace HealingHands.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("HealingHands.Models.SurvivorsJournal", b =>
                 {
@@ -27,6 +27,10 @@ namespace HealingHands.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("JournalEntry")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
